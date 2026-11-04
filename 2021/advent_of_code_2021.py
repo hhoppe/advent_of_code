@@ -4241,7 +4241,7 @@ def day22_func(states, cuboids):
 
   def to_tuple(array):
     # return tuple(array[0]), tuple(array[1]), tuple(array[2])
-    to_fixed = numba.np.unsafe.ndarray.to_fixed_tuple  # pylint: disable=no-member
+    to_fixed = numba.np.unsafe.ndarray.to_fixed_tuple  # type: ignore[attr-defined]  # pylint: disable=no-member
     return to_fixed(array[0], 2), to_fixed(array[1], 2), to_fixed(array[2], 2)  # type: ignore
 
   def subdivide_a_subtracting_b(a, b):  # Faster; smaller number of subcells.

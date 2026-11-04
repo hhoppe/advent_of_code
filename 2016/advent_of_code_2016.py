@@ -2247,7 +2247,7 @@ def day22(s, *, part2=False, debug=False):
           1
           for x0, y0 in np.ndindex(shape)
           for x1, y1 in np.ndindex(shape)
-          if (x0 != x1 or y0 != y1) and used[x0, y0] > 0 and used[x0, y0] <= avail[x1, y1]
+          if (x0 != x1 or y0 != y1) and 0 < used[x0, y0] <= avail[x1, y1]
       )
     return used.size - 1 - large.sum()
 
