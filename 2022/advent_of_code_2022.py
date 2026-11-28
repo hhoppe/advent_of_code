@@ -2242,7 +2242,7 @@ def day15a(s, *, part2=False, y_part1=2_000_000, side_part2=4_000_000):
   if not part2:
     offset = -(sensor[:, 0] - beacon_dist).min()
     size = (sensor[:, 0] + beacon_dist + 1).max() + offset
-    grid = np.full(size, False)
+    grid = np.full(int(size), False)
     for i, (x, y) in enumerate(sensor):
       radius = beacon_dist[i] - abs(y_part1 - y)
       if radius >= 0:
@@ -2289,7 +2289,7 @@ def day15b(s, *, part2=False, y_part1=2_000_000, side_part2=4_000_000):
   if not part2:
     offset = -(sensor[:, 0] - beacon_dist).min()
     size = (sensor[:, 0] + beacon_dist + 1).max() + offset
-    grid = np.full(size, False)
+    grid = np.full(int(size), False)
     for i, (x, y) in enumerate(sensor):
       radius = beacon_dist[i] - abs(y_part1 - y)
       if radius >= 0:
