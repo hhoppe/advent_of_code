@@ -1520,6 +1520,7 @@ def day15a(s, *, num_turns=2020):  # Slow, using dict().
 
   def generate_sequence(initial_sequence):
     last_turn: dict[int, int] = {}
+    prev_turn = -1
     for turn, number in enumerate(initial_sequence):
       prev_turn = last_turn.get(number, -1)
       last_turn[number] = turn
@@ -2504,7 +2505,7 @@ def day22_part1(s):
     winner = 0 if cards[0] > cards[1] else 1
     hands[winner].extend([cards[winner], cards[1 - winner]])
 
-  return sum((i + 1) * card for i, card in enumerate(reversed(hands[winner])))
+  return sum((i + 1) * card for i, card in enumerate(reversed(hands[0] or hands[1])))
 
 
 check_eq(day22_part1(s1), 306)

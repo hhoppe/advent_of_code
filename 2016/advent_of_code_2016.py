@@ -1416,6 +1416,7 @@ def day13a(s, *, part2=False, src_yx=(1, 1), dst_yx=(39, 31)):  # Compact withou
 
   previous = {src_yx: sentinel}
   queue = collections.deque([(src_yx, 0)])
+  distance = 0
 
   while queue:
     (y, x), distance = queue.popleft()
@@ -1631,7 +1632,7 @@ def day15a(s, *, part2=False):  # Using brute-force search over all time values.
     wheels.append(Wheel(period, (phase + disc) % period))
 
   if part2:
-    disc, period, phase = disc + 1, 11, 0
+    disc, period, phase = len(wheels) + 1, 11, 0
     wheels.append(Wheel(period, (phase + disc) % period))
 
   # hh.show(math.lcm(*[wheel.period for wheel in wheels]))
@@ -1661,7 +1662,7 @@ def day15b(s, *, part2=False):  # Using modular inverses and general Chinese Rem
     moduli.append(period)
 
   if part2:
-    disc, period, phase = disc + 1, 11, 0
+    disc, period, phase = len(moduli) + 1, 11, 0
     remainders.append(-(phase + disc) % period)
     moduli.append(period)
 
@@ -1688,7 +1689,7 @@ def day15(s, *, part2=False):  # Using Chinese Remainder method.
     moduli.append(period)
 
   if part2:
-    disc, period, phase = disc + 1, 11, 0
+    disc, period, phase = len(moduli) + 1, 11, 0
     remainders.append(-(phase + disc) % period)
     moduli.append(period)
 
